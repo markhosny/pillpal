@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Mark Hosny",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led-ring",
+      "id": "ring1",
+      "top": -134.76,
+      "left": 210.43,
+      "attrs": { "pixels": "8" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -74.4,
+      "left": -123,
+      "attrs": { "volume": "0.3" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 172.6,
+      "left": -153.6,
+      "attrs": { "color": "green", "label": "Ack", "bounce": "0" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -102.46,
+      "left": -48.23,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+
+    ["ring1:DIN", "esp:5", "green", ["h0"]],
+    ["ring1:VCC", "esp:5V", "red", ["v19.2", "h-76.8"]],
+    ["ring1:GND", "esp:GND.2", "black", ["h-28.8", "v86.4"]],
+
+    ["bz1:2", "esp:18", "orange", ["v0"]],
+    ["bz1:1", "esp:GND.1", "black", ["v0"]],
+
+    ["btn1:1.r", "esp:4", "green", ["v0"]],
+    ["btn1:2.r", "esp:GND.1", "black", ["h19.2", "v-28.8"]],
+
+    ["oled1:SDA", "esp:21", "blue", ["v19.2", "h67.2"]],
+    ["oled1:SCL", "esp:22", "violet", ["v28.8", "h86.4"]],
+    ["oled1:VCC", "esp:3V3", "red", ["v-19.2", "h105.6"]],
+    ["oled1:GND", "esp:GND.2", "black", ["v9.6", "h124.8"]]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,18 @@
+# Wokwi VS Code extension config for PillPal.
+# Build first:  pio run -e wokwi
+# Then start the Wokwi simulator from the extension (diagram.json).
+#
+# Paths must match PlatformIO's output for env:wokwi.
+
+[wokwi]
+version = 1
+firmware = '.pio/build/wokwi/firmware.bin'
+elf = '.pio/build/wokwi/firmware.elf'
+
+# Open the on-device web UI in your browser while the sim runs.
+# Requires the Wokwi Private IoT Gateway (paid Wokwi plan / VS Code gateway).
+# With the public gateway only, Wi-Fi/NTP outbound still works, but inbound
+# browser access to the ESP32 HTTP server does not.
+[[net.forward]]
+from = "localhost:8180"
+to = "target:80"

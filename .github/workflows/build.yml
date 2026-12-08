@@ -1,0 +1,24 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install PlatformIO
+        run: pip install -U platformio
+      - name: Build esp32dev
+        run: pio run -e esp32dev
+      - name: Build esp32dev_oled
+        run: pio run -e esp32dev_oled
+      - name: Build wokwi
+        run: pio run -e wokwi
+      - name: Native tests
+        run: pio test -e native
